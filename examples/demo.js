@@ -1,0 +1,10 @@
+import {generateKeyPairSync} from 'node:crypto';
+import {issuePermit,verifyPermit} from '../src/index.js';
+const {publicKey,privateKey}=generateKeyPairSync('ed25519');
+const now=Math.floor(Date.now()/1000);
+const claims={issuer:'demo-control',subject:'demo-agent',audience:'repo-service',task:'review-1',id:'example-1',notBefore:now,expiresAt:now+60,grants:[{action:'read',resource:'repo/example'}]};
+const token=issuePermit(privateKey,claims);
+const request={issuer:claims.issuer,subject:claims.subject,audience:claims.audience,task:claims.task,action:'read',resource:'repo/example'};
+console.log('Scoped read:',verifyPermit(token,publicKey,request,now));
+console.log('Unapproved write:',verifyPermit(token,publicKey,{...request,action:'write'},now));
+console.log('Expired permit:',verifyPermit(token,publicKey,request,now+60));

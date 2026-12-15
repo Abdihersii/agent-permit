@@ -1,0 +1,1 @@
+{"name":"agent-permit","version":"0.1.0","private":true,"description":"Offline Ed25519 task-scoped capability verifier for agent tooling","type":"module","exports":"./src/index.js","scripts":{"test":"node --test","demo":"node examples/demo.js"},"engines":{"node":">=20"},"license":"MIT","files":["src","examples","README.md","LICENSE"]}
